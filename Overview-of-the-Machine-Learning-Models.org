@@ -12,13 +12,19 @@ We finalize the data processing by sorting them based on time and then the locat
 
 ** Machine Learning Models Training
 
+[[images/Model_Training_BDT.PNG]]
+
 The data is first nomralized and then passed into three training pipelines, each corresponds to one of the pollutants. The following parts are typical modules used for training models: picking the labelled column, passing the splitting the dataset into training set and testing set, training the model and evaluating the model.
 
 ** Deploying Web Service
 
+[[images/Web_Service_BDT.PNG]]
+
 After training several models and evaluating their fitness, the best models are chosen and used in the web service. Here, we require the input from user having the same schema as our training dataset. Then, follow the same flow what we did in the training stage, except for swapping the training modules to the trained models. We then combine the predictions of all the three pollutants and then apply the denormalization and output the reults.
 
 ** Bootstrap Evaluation
+
+[[images/Bootstrap_BDT.PNG]]
 
 In this stage, we test the fitness of the model if it is used for predicting further into the future using the predictions by itself. The bootstrpping is done by first getting predictions and then put back into the same model for further prediction.
 
@@ -40,3 +46,6 @@ We then pass the data into training two time series models: "Seasonal Trend Deco
 ** Model Evaluation
 
 The predicted results are compared to the observed data and error rates are evaluated.
+
+[[images/STL_ARIMA.PNG]]
+[[images/STL_ETS.PNG]]
