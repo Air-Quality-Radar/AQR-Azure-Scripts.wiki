@@ -1,0 +1,14 @@
+* Overview of Data Collection and Processing Pipeline in Azure
+
+** Overview of Azure Tables
+   We have used 4 azure tables: pollution, weather, forecast and prediction. The first three stores the "raw" data we obtained from the websites and the last one stores the prediction we generated.
+   The main functions we used to interact with Azure API along with some global settings are within the Python module ~azure_service_wrapper.py~
+** Data Fetching and Preliminary Processing
+   This is done as functions in the Python module ~download.py~. Each data source corresponds to a single function. The data is fetched and extracted from whatever format they are in into a single uniform format. Each function returns a list of data rows in their corresponding format
+** Project specific processing
+   In our project, there are some design choices like the schema of table to use, the format of data, the main pollutants we choose etc. All of these are encapsulated into a single Python module ~AQR.py~ (stands for Air Quality Radar) such that all other scripts do not need to deal with Azure API directly.
+** Uploading raw data
+   With all previous scripts set, all that left for uploading is very simple: call appropriate methods in ~download.py~, upload the results using appropriate methods in ~AQR.py~. This is exactly what ~upload.py~ does. A cron job is setup to run this scripts periodically
+   In addition, to upload historical data, we created a separate script called ~historical.py~ which does similar things as ~upload.py~ but just works in a different timescale.
+** Generating Predictions
+   We have employed two models, one predicts hourly data and one predicts daily average. There are web services that interact with these models and the main interaction with web services is in ~AQR.py~ What the script ~prediction.py~ does is pulling appropriate data from the tables, formatting them in a way specified by the web service and upload the predicted data into the prediction table. Similar to ~upload.py~, a cron job is setup to run this script periodically.
