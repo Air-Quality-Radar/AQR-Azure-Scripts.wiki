@@ -48,4 +48,3 @@ We then pass the data into training two time series models: "Seasonal Trend Deco
 The predicted results are compared to the observed data and error rates are evaluated.
 
 [[images/STL_ARIMA.PNG]]
-[[images/STL_ETS.PNG]]
