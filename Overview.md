@@ -1,0 +1,1 @@
+There are two parts in the Azure Scripts: data collection and machine learning. Separate wiki page can be seen in the navigation column (on the right)
